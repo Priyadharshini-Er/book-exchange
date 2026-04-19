@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         AWS_REGION      = 'us-east-1'
-        AWS_ACCOUNT_ID  = '<your-aws-account-id>'
+        AWS_ACCOUNT_ID  = sh(script: 'aws sts get-caller-identity --query Account --output text', returnStdout: true).trim()
         ECR_REPO        = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
         FRONTEND_IMAGE  = "${ECR_REPO}/bookexchange-frontend"
         BACKEND_IMAGE   = "${ECR_REPO}/bookexchange-backend"
